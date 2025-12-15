@@ -28,14 +28,14 @@ public class DepositAccountTest {
     @DisplayName("Метод put")
     void put() {
         depositAccount.put(1.0);
-        assertEquals(1.0, depositAccount.getAmount(), DELTA, notExpectedSumMessage);
+        assertEquals(1.0, depositAccount.getBalance(), DELTA, notExpectedSumMessage);
     }
 
     @Test
     @DisplayName("Метод put, попытка вызвать метод с отрицательной суммой (баланс не должен измениться)")
     void putNegativeAmount() {
         depositAccount.put(-1.0);
-        assertEquals(0.0, depositAccount.getAmount(), DELTA, notExpectedSumMessage);
+        assertEquals(0.0, depositAccount.getBalance(), DELTA, notExpectedSumMessage);
     }
 
 
@@ -45,7 +45,7 @@ public class DepositAccountTest {
         depositAccount.put(2.0);
         rollBackTime(0, 1, 1);
         depositAccount.take(1.0);
-        assertEquals(1.0, depositAccount.getAmount(), DELTA, notExpectedSumMessage);
+        assertEquals(1.0, depositAccount.getBalance(), DELTA, notExpectedSumMessage);
     }
 
     @Test
@@ -54,7 +54,7 @@ public class DepositAccountTest {
         depositAccount.put(2.0);
         rollBackTime(1, 0, 0);
         depositAccount.take(1.0);
-        assertEquals(1.0, depositAccount.getAmount(), DELTA, notExpectedSumMessage);
+        assertEquals(1.0, depositAccount.getBalance(), DELTA, notExpectedSumMessage);
     }
 
     @Test
@@ -63,7 +63,7 @@ public class DepositAccountTest {
         depositAccount.put(2.0);
         rollBackTime(0, 1, 1);
         depositAccount.take(3.0);
-        assertEquals(2.0, depositAccount.getAmount(), DELTA, notExpectedSumMessage);
+        assertEquals(2.0, depositAccount.getBalance(), DELTA, notExpectedSumMessage);
     }
 
     @Test
@@ -71,7 +71,7 @@ public class DepositAccountTest {
     void takeNow() {
         depositAccount.put(100.0);
         depositAccount.take(3.0);
-        assertEquals(100.0, depositAccount.getAmount(), DELTA, notExpectedSumMessage);
+        assertEquals(100.0, depositAccount.getBalance(), DELTA, notExpectedSumMessage);
     }
 
     private void rollBackTime(int year, int months, int days) {

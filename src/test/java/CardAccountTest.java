@@ -23,14 +23,14 @@ public class CardAccountTest {
     @DisplayName("Метод put")
     void put() {
         cardAccount.put(10.0);
-        assertEquals(10.0, cardAccount.getAmount(), DELTA, notExpectedSumMessage);
+        assertEquals(10.0, cardAccount.getBalance(), DELTA, notExpectedSumMessage);
     }
 
     @Test
     @DisplayName("Метод put, попытка вызвать метод с отрицательной суммой (баланс не должен измениться)")
     void putNegativeAmount() {
         cardAccount.put(-1.0);
-        assertEquals(0.0, cardAccount.getAmount(), DELTA, notExpectedSumMessage);
+        assertEquals(0.0, cardAccount.getBalance(), DELTA, notExpectedSumMessage);
     }
 
     @Test
@@ -38,7 +38,7 @@ public class CardAccountTest {
     void put102take100() {
         cardAccount.put(102.0);
         cardAccount.take(100.0);
-        assertEquals(1.0, cardAccount.getAmount(), DELTA, notExpectedSumMessage);
+        assertEquals(1.0, cardAccount.getBalance(), DELTA, notExpectedSumMessage);
     }
 
     @Test
@@ -46,7 +46,7 @@ public class CardAccountTest {
     void put2take1() {
         cardAccount.put(2.0);
         cardAccount.take(1.0);
-        assertEquals(0.99, cardAccount.getAmount(), DELTA, notExpectedSumMessage);
+        assertEquals(0.99, cardAccount.getBalance(), DELTA, notExpectedSumMessage);
     }
 
     @Test
@@ -54,7 +54,7 @@ public class CardAccountTest {
     void put100take20() {
         cardAccount.put(100.0);
         cardAccount.take(20.0);
-        assertEquals(79.8, cardAccount.getAmount(), DELTA, notExpectedSumMessage);
+        assertEquals(79.8, cardAccount.getBalance(), DELTA, notExpectedSumMessage);
     }
 
     @Test
@@ -62,6 +62,6 @@ public class CardAccountTest {
     void takeTooMuchMoney() {
         cardAccount.put(1.0);
         cardAccount.take(3.0);
-        assertEquals(1.0, cardAccount.getAmount(), DELTA, notExpectedSumMessage);
+        assertEquals(1.0, cardAccount.getBalance(), DELTA, notExpectedSumMessage);
     }
 }

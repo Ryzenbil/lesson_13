@@ -22,14 +22,14 @@ public class BankAccountTest {
     @DisplayName("Метод put")
     void put() {
         bankAccount.put(1.0);
-        assertEquals(1.0, bankAccount.getAmount(), DELTA, notExpectedSumMessage);
+        assertEquals(1.0, bankAccount.getBalance(), DELTA, notExpectedSumMessage);
     }
 
     @Test
     @DisplayName("Метод put, попытка вызвать метод с отрицательной суммой (баланс не должен измениться)")
     void putNegativeAmount() {
         bankAccount.put(-1.0);
-        assertEquals(0.0, bankAccount.getAmount(), DELTA, notExpectedSumMessage);
+        assertEquals(0.0, bankAccount.getBalance(), DELTA, notExpectedSumMessage);
     }
 
     @Test
@@ -37,7 +37,7 @@ public class BankAccountTest {
     void take() {
         bankAccount.put(2.0);
         bankAccount.take(1.0);
-        assertEquals(1.0, bankAccount.getAmount(), DELTA, notExpectedSumMessage);
+        assertEquals(1.0, bankAccount.getBalance(), DELTA, notExpectedSumMessage);
     }
 
     @Test
@@ -45,6 +45,6 @@ public class BankAccountTest {
     void takeTooMuchMoney() {
         bankAccount.put(2.0);
         bankAccount.take(3.0);
-        assertEquals(2.0, bankAccount.getAmount(), DELTA, notExpectedSumMessage);
+        assertEquals(2.0, bankAccount.getBalance(), DELTA, notExpectedSumMessage);
     }
 }

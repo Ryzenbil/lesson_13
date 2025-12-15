@@ -1,20 +1,17 @@
 package practice;
 
 public class BankAccount {
+    protected double balance = 0;
 
-    public double getAmount() {
-        //TODO: реализуйте метод и удалите todo
-        // верните значение количества денег не счету
-        return 0;
+    public double getBalance() {
+        return balance;
     }
 
     public void put(double amountToPut) {
-        //TODO: реализуйте метод и удалите todo
-        // метод зачисляет деньги на счет
+        balance = amountToPut < 0 ? balance : (balance += amountToPut);
     }
 
     public void take(double amountToTake) {
-        //TODO: реализуйте метод и удалите todo
-        // метод списывает деньги со счета
+        balance = amountToTake > balance ? balance : (balance -= amountToTake);
     }
 }
